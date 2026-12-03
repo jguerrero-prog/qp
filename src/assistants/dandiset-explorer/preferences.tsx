@@ -27,11 +27,14 @@ const AssistantDisplayInfo = () => (
 
 const preferences: Preferences = {
   assistantName: "Dandiset Explorer",
-  emptyStateTitle: `Ask about Dandiset ${dandisetId}`,
+  emptyStateTitle: assetPath
+    ? "Ask about this file"
+    : `Ask about Dandiset ${dandisetId}`,
   // In Neurosift's side panel it speaks as Neurosift's Sift AI; on its own page it keeps its name.
   ...(isEmbedded && {
-    emptyStateLead:
-      "Sift AI starts from this Dandiset’s description and file list. Ask in plain words.",
+    emptyStateLead: assetPath
+      ? `Sift AI starts from ${assetPath.split("/").pop()} and its Dandiset, ${dandisetId}. Ask in plain words.`
+      : "Sift AI starts from this Dandiset’s description and file list. Ask in plain words.",
     messageBoxLabel: "Ask Neurosift",
     productName: "Neurosift AI",
   }),

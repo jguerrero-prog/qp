@@ -1,7 +1,7 @@
 import { CodeBlock } from "@ui";
 import { FunctionComponent } from "react";
 
-const LANGUAGES: Record<string, "python" | "shell"> = {
+const LANGUAGES: Record<string, "python" | "shell" | "json"> = {
   python: "python",
   py: "python",
   shell: "shell",
@@ -9,6 +9,7 @@ const LANGUAGES: Record<string, "python" | "shell"> = {
   bash: "shell",
   console: "shell",
   zsh: "shell",
+  json: "json",
 };
 
 const NAMES: Record<string, string> = {
@@ -16,7 +17,6 @@ const NAMES: Record<string, string> = {
   javascript: "JavaScript",
   ts: "TypeScript",
   typescript: "TypeScript",
-  json: "JSON",
   html: "HTML",
   css: "CSS",
   yaml: "YAML",
@@ -29,7 +29,7 @@ interface CodeProps {
   title?: string;
 }
 
-/** Maps a Markdown or tool language onto @ui CodeBlock: Python and shell are highlighted, the rest is plain. */
+/** Maps a Markdown or tool language onto @ui CodeBlock: Python, shell and JSON are highlighted, the rest is plain. */
 const Code: FunctionComponent<CodeProps> = ({ code, language, title }) => {
   const known = language ? LANGUAGES[language.toLowerCase()] : undefined;
   if (known) return <CodeBlock code={code} language={known} title={title} />;

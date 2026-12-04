@@ -345,7 +345,7 @@ button[type="button"]:where(:not([class^="ns-"], [class*=" ns-"])) {
 }
 
 .model-dialog {
-  background: white;
+  background: var(--surface-panel);
   border-radius: 12px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   width: 90%;
@@ -386,7 +386,7 @@ button[type="button"]:where(:not([class^="ns-"], [class*=" ns-"])) {
   background: transparent;
   border: none;
   font-size: 1.5rem;
-  color: #666;
+  color: var(--text-secondary);
   cursor: pointer;
   padding: 0;
   width: 32px;
@@ -401,7 +401,7 @@ button[type="button"]:where(:not([class^="ns-"], [class*=" ns-"])) {
 }
 
 .model-dialog-close:hover {
-  background: #f0f0f0;
+  background: var(--surface-row-hover);
   color: var(--text-color);
 }
 
@@ -425,12 +425,12 @@ button[type="button"]:where(:not([class^="ns-"], [class*=" ns-"])) {
 
 .model-item:hover {
   border-color: var(--primary-color);
-  background: rgba(0, 102, 204, 0.05);
+  background: var(--surface-row-hover);
 }
 
 .model-item-selected {
   border-color: var(--primary-color);
-  background: rgba(0, 102, 204, 0.1);
+  background: var(--surface-row-selected);
   position: relative;
 }
 
@@ -454,7 +454,7 @@ button[type="button"]:where(:not([class^="ns-"], [class*=" ns-"])) {
 
 .model-item-cost {
   font-size: 0.875rem;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 /* Responsive design for model dialog */

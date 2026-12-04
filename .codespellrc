@@ -3,4 +3,5 @@
 skip = .git*,*.svg,package-lock.json,*.css,.codespellrc
 check-hidden = true
 # ignore-regex = 
-# ignore-words-list =
+# doubleClick: testing-library's event, in the tests synced from Neurosift.
+ignore-words-list = doubleclick

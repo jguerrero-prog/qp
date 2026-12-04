@@ -19,7 +19,14 @@ export type ToHost =
   /** Where this conversation lives as a full page, for "Open in full page". */
   | { type: "chat"; href: string; empty: boolean };
 
-export type FromHost = { type: "new-chat" };
+const THEMES = ["light", "dark", "high-contrast"] as const;
+/** The themes Neurosift draws in, by the data-theme value tokens.css keys on. */
+export type HostTheme = (typeof THEMES)[number];
+
+export type FromHost =
+  | { type: "new-chat" }
+  /** The host's theme changed; the chat redraws to match. */
+  | { type: "theme"; theme: HostTheme };
 
 export const postToHost = (message: ToHost) =>
   window.parent.postMessage({ source: SOURCE, ...message }, "*");
@@ -32,6 +39,27 @@ export const onHostMessage = (handler: (message: FromHost) => void) => {
   };
   window.addEventListener("message", listener);
   return () => window.removeEventListener("message", listener);
+};
+
+/** Draws the chat in one of the host's themes; light sets none, and anything else is ignored. */
+export const drawTheme = (theme: unknown) => {
+  if (!THEMES.includes(theme as HostTheme)) return;
+  const root = document.documentElement;
+  if (theme === "light") delete root.dataset.theme;
+  else root.dataset.theme = theme as string;
+};
+
+/**
+ * Embedded, the chat follows the host's theme: from ?theme= at load, so it
+ * never flashes light, then from the host's messages. Returns a function that
+ * stops listening.
+ */
+export const followHostTheme = () => {
+  if (!isEmbedded) return () => {};
+  drawTheme(params.get("theme"));
+  return onHostMessage((message) => {
+    if (message.type === "theme") drawTheme(message.theme);
+  });
 };
 
 /** Links to Neurosift go to the host when embedded; others open in a new tab. */

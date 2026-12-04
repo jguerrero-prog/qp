@@ -3,7 +3,7 @@
 # Usage: scripts/sync-ui.sh [path to a flatironinstitute/neurosift clone, default ../neurosift]
 set -euo pipefail
 
-NEUROSIFT_SHA=6324cff02dca6bd7c02a2d7e3ac2e7983442bb27
+NEUROSIFT_SHA=731fe0b25b0c0c4100edfb3ae07dea40b142b3b2
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NEUROSIFT_DIR="${1:-$ROOT/../neurosift}"
 FILES=(src/ui src/css/tokens.css src/css/fonts.css design-system/migration/count.mjs)

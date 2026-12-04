@@ -60,6 +60,7 @@ export type { Crumb } from "./Navigation/Breadcrumbs";
 export { ObjectPath } from "./Navigation/ObjectPath";
 
 export { CodeBlock, InlineCode } from "./CodeBlock/CodeBlock";
+export { CodeTokens } from "./CodeBlock/CodeTokens";
 
 export { AccordionItem, Disclosure } from "./Accordion/Accordion";
 
@@ -83,6 +84,8 @@ export { SettingPair, TooMuchData, ViewPanel } from "./ViewPanel/ViewPanel";
 export { PlotThemeSwitch } from "./PlotThemeSwitch/PlotThemeSwitch";
 
 export { OverviewPanel } from "./OverviewPanel/OverviewPanel";
+export { ResizeHandle } from "./ResizeHandle/ResizeHandle";
+export { useCssVars } from "./useCssVars";
 export { StatusBar } from "./StatusBar/StatusBar";
 export { ColorBar, Legend } from "./Legend/Legend";
 export type { LegendItem } from "./Legend/Legend";
